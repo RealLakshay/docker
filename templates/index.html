@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Detection ML App</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --accent-color: #1e293b;
+            --bg-color: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* BIG PROMINENT SRN HEADER */
+        .srn-header {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin-top: 0;
+            font-size: 1.8rem;
+        }
+
+        .input-group {
+            margin: 25px 0;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .result-display {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f8fafc;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="srn-header">
+        PES2UG23CS300
+    </div>
+
+    <div class="container">
+        <h2>Spam Detection ML Tool</h2>
+        <p style="color: #64748b;">Enter text below to classify it using the model.</p>
+
+        <form method="POST">
+            <div class="input-group">
+                <input type="text" name="message" placeholder="Type your message here..." required>
+            </div>
+            <button type="submit">PREDICT NOW</button>
+        </form>
+
+        {% if result %}
+            <div class="result-display">
+                <span style="text-transform: uppercase; font-size: 0.8rem; color: #94a3b8; font-weight: bold;">Model Prediction</span>
+                <span class="result-value">{{ result }}</span>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
